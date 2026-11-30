@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Register | SkillSwap{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+  <form class="auth-card" method="POST">
+    <span class="eyebrow">JOIN THE COMMUNITY</span><h1>Create account</h1>
+    <p class="muted">Start sharing skills with other students.</p>
+    <label>Full name</label><input name="name" type="text" placeholder="Enter your name" required>
+    <label>Email address</label><input name="email" type="email" placeholder="you@example.com" required>
+    <label>Password</label><input name="password" type="password" placeholder="At least 6 characters" minlength="6" required>
+    <button class="btn primary full" type="submit">Create Account</button>
+    <p class="auth-bottom">Already registered? <a href="{{ url_for('login') }}">Login</a></p>
+  </form>
+</div>
+{% endblock %}

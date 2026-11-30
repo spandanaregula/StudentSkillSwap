@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Explore Skills | SkillSwap{% endblock %}
+{% block content %}
+<div class="page-heading"><span class="eyebrow">FIND YOUR NEXT LEARNING PARTNER</span><h1>Explore student skills</h1><p class="muted">Discover what others can teach and what they want to learn.</p></div>
+<form class="search-bar" method="GET"><input name="search" value="{{ search }}" placeholder="Search Python, design, communication..."><button class="btn primary">Search</button></form>
+<div class="skill-grid">
+{% for skill in skills %}
+  <article class="skill-card">
+    <div class="skill-symbol">{{ "🎓" if skill.skill_type == "Teach" else "🌱" }}</div>
+    <span class="pill {{ 'teach' if skill.skill_type == 'Teach' else 'learn' }}">{{ "Can teach" if skill.skill_type == "Teach" else "Wants to learn" }}</span>
+    <h3>{{ skill.skill_name }}</h3>
+    <p>{{ skill.description or "Connect with this student to know more." }}</p>
+    <small>By {{ skill.owner_name }}</small>
+    {% if session.get('user_id') and skill.user_id != session.get('user_id') %}
+    <form class="request-form" method="POST" action="{{ url_for('send_request', skill_id=skill.id) }}">
+      <input name="message" placeholder="Add a short message (optional)">
+      <button class="btn primary full" type="submit">Send Learning Request</button>
+    </form>
+    {% elif not session.get('user_id') %}
+    <a class="btn secondary full" href="{{ url_for('login') }}">Login to connect</a>
+    {% else %}<p class="own-label">This is your skill</p>{% endif %}
+  </article>
+{% else %}
+  <div class="empty wide"><h3>No matching skills found</h3><p>Try another search term or add a skill from your dashboard.</p></div>
+{% endfor %}
+</div>
+{% endblock %}

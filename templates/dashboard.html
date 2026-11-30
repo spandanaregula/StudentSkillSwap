@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | SkillSwap{% endblock %}
+{% block content %}
+<div class="dashboard-top">
+  <div><span class="eyebrow">YOUR SPACE</span><h1>Hey, {{ session.get('user_name') }}! 👋</h1><p class="muted">Manage your skills and learning requests.</p></div>
+  <a class="btn primary" href="{{ url_for('browse_skills') }}">Explore Skills</a>
+</div>
+<div class="stats-grid">
+  <div class="stat-card"><span>My Skills</span><strong>{{ counts.skills }}</strong><small>Skills you've added</small></div>
+  <div class="stat-card"><span>Incoming Requests</span><strong>{{ counts.incoming }}</strong><small>From other students</small></div>
+  <div class="stat-card"><span>Pending Requests</span><strong>{{ counts.pending }}</strong><small>Waiting for your response</small></div>
+</div>
+<div class="two-column">
+  <section class="panel">
+    <div class="panel-heading"><h2>My Skills</h2></div>
+    <form class="add-form" method="POST" action="{{ url_for('add_skill') }}">
+      <input name="skill_name" placeholder="Skill name (e.g. Python)" required>
+      <select name="skill_type" required><option value="">Choose type</option><option value="Teach">I can teach</option><option value="Learn">I want to learn</option></select>
+      <input name="description" placeholder="Short description (optional)">
+      <button class="btn primary" type="submit">+ Add Skill</button>
+    </form>
+    {% for skill in my_skills %}
+      <div class="mini-row"><div><b>{{ skill.skill_name }}</b><small>{{ skill.description or "No description" }}</small></div><span class="pill {{ 'teach' if skill.skill_type == 'Teach' else 'learn' }}">{{ skill.skill_type }}</span></div>
+    {% else %}<div class="empty"><p>You haven't added any skills yet.</p></div>{% endfor %}
+  </section>
+  <section class="panel">
+    <div class="panel-heading"><h2>Incoming Requests</h2></div>
+    {% for item in incoming %}
+      <div class="request-row">
+        <div><b>{{ item.requester_name }}</b><small>Wants to learn: {{ item.skill_name }}</small><small>{{ item.message or "No message added." }}</small></div>
+        {% if item.status == "Pending" %}
+        <div class="request-actions">
+          <form method="POST" action="{{ url_for('update_request', request_id=item.id, status='Accepted') }}"><button class="small-btn accept">Accept</button></form>
+          <form method="POST" action="{{ url_for('update_request', request_id=item.id, status='Rejected') }}"><button class="small-btn reject">Reject</button></form>
+        </div>
+        {% else %}<span class="status {{ item.status|lower }}">{{ item.status }}</span>{% endif %}
+      </div>
+    {% else %}<div class="empty"><p>No incoming requests yet.</p></div>{% endfor %}
+  </section>
+</div>
+<section class="panel outgoing-panel">
+  <div class="panel-heading"><h2>My Learning Requests</h2></div>
+  {% for item in outgoing %}
+    <div class="mini-row"><div><b>{{ item.skill_name }}</b><small>Skill owner: {{ item.owner_name }}</small></div><span class="status {{ item.status|lower }}">{{ item.status }}</span></div>
+  {% else %}<div class="empty"><p>You haven't sent any requests yet. Explore skills to get started.</p></div>{% endfor %}
+</section>
+{% endblock %}

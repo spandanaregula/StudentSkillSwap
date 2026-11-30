@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Home | SkillSwap{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">STUDENT-TO-STUDENT LEARNING</span>
+    <h1>Share what you know.<br><span>Learn what you love.</span></h1>
+    <p>Connect with fellow students, exchange skills, and grow together. Your next learning partner is just one click away.</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="{{ url_for('browse_skills') }}">Explore Skills</a>
+      {% if not session.get('user_id') %}<a class="btn secondary" href="{{ url_for('register') }}">Join SkillSwap</a>{% endif %}
+    </div>
+  </div>
+  <div class="hero-art">
+    <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+    <div class="hero-icon">✦</div>
+    <div class="float-card card-a">💻 <b>Python</b><small>Learn together</small></div>
+    <div class="float-card card-b">🎨 <b>UI Design</b><small>Share your talent</small></div>
+    <div class="float-card card-c">🚀 <b>New skills</b><small>New opportunities</small></div>
+  </div>
+</section>
+<section class="section-heading">
+  <div><span class="eyebrow">COMMUNITY</span><h2>Recently shared skills</h2></div>
+  <a class="text-link" href="{{ url_for('browse_skills') }}">View all skills →</a>
+</section>
+<div class="skill-grid">
+  {% for skill in skills %}
+  <article class="skill-card">
+    <div class="skill-symbol">{{ "🎓" if skill.skill_type == "Teach" else "🌱" }}</div>
+    <span class="pill {{ 'teach' if skill.skill_type == 'Teach' else 'learn' }}">{{ skill.skill_type }}</span>
+    <h3>{{ skill.skill_name }}</h3>
+    <p>{{ skill.description or "Ready to connect and learn something new." }}</p>
+    <small>Shared by {{ skill.owner_name }}</small>
+  </article>
+  {% else %}
+  <div class="empty wide"><h3>No skills shared yet</h3><p>Be the first student to add a skill!</p></div>
+  {% endfor %}
+</div>
+{% endblock %}
