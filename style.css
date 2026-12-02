@@ -1,0 +1,101 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f4f6ff;
+    color: #26324b;
+    line-height: 1.7;
+}
+
+/* Main Heading */
+h1 {
+    background: linear-gradient(135deg, #263fa8, #7655d9);
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+    font-size: 38px;
+}
+
+/* Section Headings */
+h2 {
+    color: #3449b5;
+    font-size: 27px;
+    margin: 30px 0 15px;
+}
+
+/* Paragraphs */
+p {
+    font-size: 16px;
+    margin: 15px 20px;
+    line-height: 1.8;
+}
+
+/* Lists */
+ul {
+    margin: 15px 40px;
+    padding: 15px 25px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(50, 60, 120, 0.08);
+}
+
+li {
+    padding: 7px;
+    font-size: 16px;
+}
+
+li::marker {
+    color: #6555d9;
+}
+
+/* Content Sections */
+body > h2 {
+    margin-left: 30px;
+    margin-top: 35px;
+}
+
+/* Footer */
+footer {
+    background: #202b4a;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    margin-top: 45px;
+}
+
+footer p {
+    margin: 0;
+}
+
+/* Hover Effects */
+li:hover {
+    color: #5545c5;
+    transition: 0.3s;
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+    h1 {
+        font-size: 28px;
+    }
+
+    h2 {
+        font-size: 22px;
+    }
+
+    ul {
+        margin: 12px 15px;
+    }
+
+    body > h2 {
+        margin-left: 18px;
+    }
+}
